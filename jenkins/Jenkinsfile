@@ -61,7 +61,7 @@ pipeline{
                            -Durl=$ARTIFACTORY \
                            -Dfile="$JAR_FILE" \
                            -DpomFile=pom.xml \
-                           -DrepositoryId=nexus
+                           -DrepositoryId=nexus-releases
                     '''
      
                 }
