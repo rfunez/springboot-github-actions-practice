@@ -39,7 +39,7 @@ pipeline{
                  sh '''
                     echo "Compiling"
                     mvn clean compile
-                    echo "Running unit test
+                    echo "Running unit test"
                     mvn surefire:test
                     echo "Running integration test"
                     mvn failsafe:integration-test failsafe:verify
