@@ -58,10 +58,12 @@ pipeline{
                 }
                 stage ('Integreation test') {
                     steps {
+                      withCredentials([usernamePassword(credentialsId: 'jenkins_nexus', passwordVariable: 'NEXUS_PASSWORD', usernameVariable: 'NEXUS_USER')]) {
                         sh '''
                            echo "Running integration test"
                            mvn failsafe:integration-test failsafe:verify
                         '''
+                      }
                     }
                 }
             }
