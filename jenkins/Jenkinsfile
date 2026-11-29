@@ -45,8 +45,8 @@ pipeline{
         }
 
         stage ('Test') {
+          withCredentials([usernamePassword(credentialsId: 'jenkins_nexus', passwordVariable: 'NEXUS_PASSWORD', usernameVariable: 'NEXUS_USER')]) {
             parallel {
-              withCredentials([usernamePassword(credentialsId: 'jenkins_nexus', passwordVariable: 'NEXUS_PASSWORD', usernameVariable: 'NEXUS_USER')]) {
                 stage ('Unit test') {
                     steps {
                         sh '''
@@ -64,7 +64,7 @@ pipeline{
                     }
                 }
               }
-            }
+          }
         }
         stage ('Deploy') {
             steps {
