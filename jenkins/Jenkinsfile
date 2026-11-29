@@ -56,10 +56,13 @@ pipeline{
 
                     sh '''
                        echo 'Deploying to artifact'
-                       JAR_FILE=$(find target -maxdepth 1 -name "*-${BUILD_NUMBER}.jar" -print -quit)
+                       JAR_FILE=$(find target -maxdepth 1 -type f -name "*.jar" ! -name "*.original" -print -quit)
+                       if [ -z "$JAR_FILE" ]; then
+                         echo "ERROR: JAR not found"
+                         exit 1
+                       fi
+
                        echo "JAR_FILE=$JAR_FILE"
-                       ls -lah target/
-                       file "$JAR_FILE"
                        mvn deploy:deploy-file \
                            -Durl=$ARTIFACTORY \
                            -Dfile="$JAR_FILE" \
