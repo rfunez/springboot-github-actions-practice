@@ -1,6 +1,6 @@
 pipeline{
     agent {
-        label 'agent1'
+        label 'agent1 || agent2'
     }
     environment {
         BRANCH = 'jenkins'
@@ -45,18 +45,17 @@ pipeline{
         }
 
         stage ('Test') {
-            failFast true
             parallel {
                 stage ('Unit test') {
                   steps {
                     echo "Running unitary test"
-                    sh 'mvn test:test'
+                    sh 'mvn surefire:test'
                   }  
                 }
                 stage ('Integration test') {
                     steps {
                         echo 'Running integration test'
-                        sh 'mvn test:test -DskipUnitTest'
+                        sh 'mvn failsafe:integration-test failsafe:verify'
                     }
                 }
             }
