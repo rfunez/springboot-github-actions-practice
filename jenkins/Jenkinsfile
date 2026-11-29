@@ -56,7 +56,7 @@ pipeline{
 
                     sh '''
                        echo 'Deploying to artifact'
-                       JAR_FILE=$(find target -maxdepth 1 -type f -name "*.jar" ! -name "*.original" -print -quit)
+                       JAR_FILE=$(find target -maxdepth 1 -type f -name "*.jar" -print -quit)
                        if [ -z "$JAR_FILE" ]; then
                          echo "ERROR: JAR not found"
                          exit 1
