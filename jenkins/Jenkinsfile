@@ -45,14 +45,15 @@ pipeline{
         }
 
         stage ('Test') {
-          withCredentials([usernamePassword(credentialsId: 'jenkins_nexus', passwordVariable: 'NEXUS_PASSWORD', usernameVariable: 'NEXUS_USER')]) {
             parallel {
                 stage ('Unit test') {
                     steps {
+                      withCredentials([usernamePassword(credentialsId: 'jenkins_nexus', passwordVariable: 'NEXUS_PASSWORD', usernameVariable: 'NEXUS_USER')]) {
                         sh '''
                            echo "Running unit test"
                            mvn surefire:test
                         '''
+                      } 
                     }
                 }
                 stage ('Integreation test') {
@@ -63,8 +64,7 @@ pipeline{
                         '''
                     }
                 }
-              }
-          }
+            }
         }
         stage ('Deploy') {
             steps {
