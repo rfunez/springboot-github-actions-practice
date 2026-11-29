@@ -57,6 +57,9 @@ pipeline{
                     sh '''
                        echo 'Deploying to artifact'
                        JAR_FILE=$(find target -maxdepth 1 -name "*-${BUILD_NUMBER}.jar" -print -quit)
+                       echo "JAR_FILE=$JAR_FILE"
+                       ls -lah target/
+                       file "$JAR_FILE"
                        mvn deploy:deploy-file \
                            -Durl=$ARTIFACTORY \
                            -Dfile="$JAR_FILE" \
