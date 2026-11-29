@@ -35,8 +35,12 @@ pipeline{
         
         stage ('Compile & Test') {
             steps {
-               echo "Compiling"
-               sh 'mvn clean compile'
+               withCredentials([usernamePassword(credentialsId: 'jenkins_nexus', passwordVariable: 'NEXUS_PASSWORD', usernameVariable: 'NEXUS_USER')]) {
+                 sh '''
+                    echo "Compiling"
+                    mvn clean compile
+                 '''
+               }
             }
         }
 
