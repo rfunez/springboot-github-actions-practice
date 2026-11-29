@@ -33,41 +33,21 @@ pipeline{
             }
         }
         
-        stage ('Compile') {
+        stage ('Compile & Test') {
             steps {
                withCredentials([usernamePassword(credentialsId: 'jenkins_nexus', passwordVariable: 'NEXUS_PASSWORD', usernameVariable: 'NEXUS_USER')]) {
                  sh '''
                     echo "Compiling"
                     mvn clean compile
+                    echo "Running unit test
+                    mvn surefire:test
+                    echo "Running integration test"
+                    mvn failsafe:integration-test failsafe:verify
                  '''
                }
             }
         }
 
-        stage ('Test') {
-            parallel {
-                stage ('Unit test') {
-                    steps {
-                      withCredentials([usernamePassword(credentialsId: 'jenkins_nexus', passwordVariable: 'NEXUS_PASSWORD', usernameVariable: 'NEXUS_USER')]) {
-                        sh '''
-                           echo "Running unit test"
-                           mvn surefire:test
-                        '''
-                      } 
-                    }
-                }
-                stage ('Integreation test') {
-                    steps {
-                      withCredentials([usernamePassword(credentialsId: 'jenkins_nexus', passwordVariable: 'NEXUS_PASSWORD', usernameVariable: 'NEXUS_USER')]) {
-                        sh '''
-                           echo "Running integration test"
-                           mvn failsafe:integration-test failsafe:verify
-                        '''
-                      }
-                    }
-                }
-            }
-        }
         stage ('Deploy') {
             steps {
                 withCredentials([usernamePassword(credentialsId: 'jenkins_nexus'
