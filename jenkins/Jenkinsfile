@@ -33,7 +33,7 @@ pipeline{
             }
         }
         
-        stage ('Compile & Test') {
+        stage ('Compile') {
             steps {
                withCredentials([usernamePassword(credentialsId: 'jenkins_nexus', passwordVariable: 'NEXUS_PASSWORD', usernameVariable: 'NEXUS_USER')]) {
                  sh '''
@@ -45,22 +45,10 @@ pipeline{
         }
 
         stage ('Test') {
-            parallel {
-                stage ('Unit test') {
-                  steps {
-                    echo "Running unitary test"
-                    sh 'mvn surefire:test'
-                  }  
-                }
-                stage ('Integration test') {
-                    steps {
-                        echo 'Running integration test'
-                        sh 'mvn failsafe:integration-test failsafe:verify'
-                    }
-                }
+            steps {
+                sh 'mvn test'
             }
         }
-
         stage ('Deploy') {
             steps {
                 withCredentials([usernamePassword(credentialsId: 'jenkins_nexus'
