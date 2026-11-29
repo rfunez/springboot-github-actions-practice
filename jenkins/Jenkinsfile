@@ -38,7 +38,7 @@ pipeline{
                withCredentials([usernamePassword(credentialsId: 'jenkins_nexus', passwordVariable: 'NEXUS_PASSWORD', usernameVariable: 'NEXUS_USER')]) {
                  sh '''
                     echo "Compiling"
-                    mvn clean compile
+                    mvn clean package
                     echo "Running unit test"
                     mvn surefire:test
                     echo "Running integration test"
